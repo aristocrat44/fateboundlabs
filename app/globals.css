@@ -1,0 +1,60 @@
+@import "tailwindcss";
+:root {
+  /* The "Laboratory" Palette */
+  --background: #080808; /* Near-Black */
+  --foreground: #fcfcfc; /* Stark White for headers */
+  --muted-foreground: #a1a1aa; /* Medium Gray for body text */ /* Brand Accents (Grayscale) */
+  --primary: #ffffff;
+  --secondary: #27272a; /* Dark Gray for buttons/cards */
+  --border: #1e1e1e; /* Subtle UI lines */
+  --accent: #3f3f46; /* Hover states */ /* Layout font mapping */
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(
+    --muted-foreground
+  ); /* Default text is slightly dimmed for readability */
+  font-family: var(--font-mono);
+} /* Make sure headers always pop in stark white */
+h1,
+h2,
+h3,
+h4,
+b,
+strong {
+  color: var(--foreground);
+} /* A very subtle CRT/Scanline overlay for that "Lab Monitor" feel */
+.terminal-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.02),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.02)
+    );
+  background-size:
+    100% 3px,
+    3px 100%;
+  z-index: 100;
+  opacity: 0.3;
+}
